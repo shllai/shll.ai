@@ -24,10 +24,12 @@ import {
   CNAME,
   FETCH_TIMEOUT_MS,
   HEXOKIT_ORIGIN,
+  LINEAR_OAUTH_CALLBACK_PATH,
   ROBOTS_TXT,
   checkFloor,
   isFileLike,
   render404,
+  renderLinearOAuthCallback,
   renderSecurityTxt,
   renderStub,
   validateByteCopy,
@@ -104,6 +106,9 @@ async function emitSite(map, copies, out) {
   await writeFile(path.join(out, 'robots.txt'), ROBOTS_TXT);
   await mkdir(path.join(out, '.well-known'), { recursive: true });
   await writeFile(path.join(out, '.well-known', 'security.txt'), renderSecurityTxt());
+  const oauthCallbackDest = path.join(out, LINEAR_OAUTH_CALLBACK_PATH);
+  await mkdir(path.dirname(oauthCallbackDest), { recursive: true });
+  await writeFile(oauthCallbackDest, renderLinearOAuthCallback());
   return { stubs, copies: copies.size, rules: map.rules.length };
 }
 
