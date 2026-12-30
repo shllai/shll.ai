@@ -13,6 +13,7 @@ The whole of shll.ai: a **permanent redirect host** for [hexokit.com](https://he
 - `404.html` — a catch-all that embeds the map's `rules` and applies them client-side to any un-enumerated path
 - verbatim byte copies of the `keep` paths and the file-like keys (`/llms.txt`, `/llms-full.txt`)
 - `CNAME`, `robots.txt`, and a generated `/.well-known/security.txt`
+- `oauth/linear/callback/index.html` — local static Linear OAuth 2.0 PKCE copy-code callback page shared by HexoKit and Grid
 
 The build **fails closed**: any fetch or validation error (map 404, a `keep` path dropped, the completeness floor in `fixtures/shll-ai-paths.txt` not met, an HTML body at `/install`) exits non-zero before anything is written, so the last-good deployment stays live. The deploy workflow rebuilds daily so the byte copies track hexokit.com.
 
